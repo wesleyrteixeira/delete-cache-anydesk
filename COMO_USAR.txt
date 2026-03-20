@@ -1,0 +1,42 @@
+# INSTRUÇÕES RÁPIDAS - Limpador de Arquivos
+
+## 🚀 Para Usar AGORA:
+
+### 1️⃣ CONFIGURE (arquivo `config_limpeza.py`):
+```python
+# ⚠️ IMPORTANTE: Mude para False quando quiser executar de verdade
+SIMULAR = True  
+
+# Adicione os caminhos que você quer limpar:
+ARQUIVOS_PARA_APAGAR = [
+    r"C:\caminho\do\arquivo.txt",
+]
+
+PADROES_ARQUIVOS = [
+    r"C:\temp\*.tmp",        # Todos os .tmp em C:\temp
+    r"C:\logs\*.log",        # Todos os .log em C:\logs
+]
+
+# Agora o usuário do Windows é detectado automaticamente!
+CACHE_FOLDERS = [
+    fr"C:\Users\{{USUARIO}}\AppData\Local\Temp",
+]
+```
+
+### 2️⃣ EXECUTE:
+- **Windows**: Duplo clique em `executar_limpeza.bat`
+- **Terminal**: `python limpador_simples.py`
+
+### 3️⃣ AGENDAR (Windows):
+1. Abrir "Agendador de Tarefas"
+2. Criar Tarefa Básica
+3. Programa: `python`
+4. Argumentos: `limpador_simples.py` 
+5. Iniciar em: `C:\RPA\delete-cache-anydesk`
+
+## 📋 EXEMPLO ANYDESK:
+1. Copie `exemplo_anydesk.py` como `config_limpeza.py` (ou ajuste o config existente)
+2. Execute `executar_limpeza.bat`
+
+## ⚠️ SEMPRE TESTE COM SIMULAÇÃO PRIMEIRO!
+*O usuário do Windows é preenchido automaticamente usando getpass.getuser().*
